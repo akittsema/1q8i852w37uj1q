@@ -2,6 +2,7 @@ backend:
   name: github
   repo: akittsema/1q8i852w37uj1q
   branch: main
+  base_url: https://sveltia-auth.akitsema.workers.dev
 
 media_folder: public/images
 public_folder: /images
