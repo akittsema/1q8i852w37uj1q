@@ -1,0 +1,19 @@
+backend:
+  name: github
+  repo: akittsema/1q8i852w37uj1q
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: Posts
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: date, label: Fecha, widget: datetime }
+      - { name: description, label: Descripción, widget: string, required: false }
+      - { name: body, label: Contenido, widget: markdown }

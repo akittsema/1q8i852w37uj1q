@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi sitio</title>
+  </head>
+  <body>
+    <main>
+      <h1>Mi sitio</h1>
+      <p>Bienvenido. Esto lo edito desde el panel en <a href="/admin">/admin</a>.</p>
+      <h2>Posts</h2>
+      <ul>
+        {posts.map((post) => (
+          <li><a href={`/blog/${post.id}/`}>{post.data.title}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
